@@ -1,0 +1,82 @@
+/* =============================================
+   Button — Estilos base y variantes
+   ============================================= */
+
+.calc-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border: none;
+  border-radius: 16px;
+  font-family: 'Outfit', sans-serif;
+  font-size: 1.4rem;
+  font-weight: 500;
+  cursor: pointer;
+  padding: 0;
+  height: 72px;
+  transition:
+    background-color 0.2s ease,
+    transform 0.1s ease,
+    box-shadow 0.2s ease;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Efecto ripple al presionar */
+.calc-btn:active {
+  transform: scale(0.94);
+}
+
+/* Variante: número (0-9) */
+.calc-btn--number {
+  background: rgba(255, 255, 255, 0.07);
+  color: #f1f5f9;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+}
+
+.calc-btn--number:hover {
+  background: rgba(255, 255, 255, 0.13);
+  box-shadow: 0 4px 16px rgba(0,0,0,0.25);
+}
+
+/* Variante: operador (+, -, *, /) */
+.calc-btn--operator {
+  background: rgba(var(--accent-rgb), 0.15);
+  color: var(--accent);
+  border: 1px solid rgba(var(--accent-rgb), 0.3);
+  font-size: 1.6rem;
+  font-weight: 600;
+  box-shadow: 0 2px 12px rgba(var(--accent-rgb), 0.15);
+}
+
+.calc-btn--operator:hover {
+  background: rgba(var(--accent-rgb), 0.28);
+  box-shadow: 0 4px 20px rgba(var(--accent-rgb), 0.3);
+}
+
+/* Variante: acción (C) */
+.calc-btn--action {
+  background: rgba(239, 68, 68, 0.12);
+  color: #f87171;
+  border: 1px solid rgba(239, 68, 68, 0.25);
+  font-size: 1.2rem;
+  font-weight: 600;
+}
+
+.calc-btn--action:hover {
+  background: rgba(239, 68, 68, 0.22);
+}
+
+/* Variante: igual (=) — usa el acento activo */
+.calc-btn--equals {
+  background: var(--accent);
+  color: #0f172a;
+  font-size: 1.6rem;
+  font-weight: 700;
+  box-shadow: 0 4px 20px rgba(var(--accent-rgb), 0.45);
+}
+
+.calc-btn--equals:hover {
+  filter: brightness(1.1);
+  box-shadow: 0 6px 28px rgba(var(--accent-rgb), 0.6);
+}

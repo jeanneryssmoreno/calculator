@@ -1,0 +1,75 @@
+/* =============================================
+   Calculator — Contenedor principal + Temas de color
+   ============================================= */
+
+/* --- Variables de color por tema --- */
+/* Cada tema define --accent (color) y --accent-rgb (para opacidades con rgba()) */
+
+.calculator--neutral {
+  --accent:     #f59e0b;
+  --accent-rgb: 245, 158, 11;
+}
+
+.calculator--sum {
+  --accent:     #22c55e;
+  --accent-rgb: 34, 197, 94;
+}
+
+.calculator--subtract {
+  --accent:     #ef4444;
+  --accent-rgb: 239, 68, 68;
+}
+
+.calculator--multiply {
+  --accent:     #3b82f6;
+  --accent-rgb: 59, 130, 246;
+}
+
+.calculator--divide {
+  --accent:     #a855f7;
+  --accent-rgb: 168, 85, 247;
+}
+
+/* --- Contenedor de la calculadora --- */
+.calculator {
+  position: relative;
+  background: rgba(15, 23, 42, 0.75);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 32px;
+  padding: 28px 24px 24px;
+  width: 340px;
+  box-shadow:
+    0 32px 80px rgba(0, 0, 0, 0.5),
+    0 0 0 1px rgba(255,255,255,0.04) inset;
+  transition: all 0.4s ease;
+}
+
+/* El borde del contenedor cambia sutilmente con el tema */
+.calculator--sum      { border-color: rgba(34, 197, 94, 0.2); }
+.calculator--subtract { border-color: rgba(239, 68, 68, 0.2); }
+.calculator--multiply { border-color: rgba(59, 130, 246, 0.2); }
+.calculator--divide   { border-color: rgba(168, 85, 247, 0.2); }
+
+/* --- Brillo decorativo de fondo --- */
+.calculator__glow {
+  position: absolute;
+  top: -60px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 200px;
+  height: 200px;
+  background: radial-gradient(circle, rgba(var(--accent-rgb), 0.25) 0%, transparent 70%);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: background 0.5s ease;
+  z-index: 0;
+  filter: blur(10px);
+}
+
+/* Aseguramos que Display y ButtonGrid estén sobre el glow */
+.calculator > *:not(.calculator__glow) {
+  position: relative;
+  z-index: 1;
+}

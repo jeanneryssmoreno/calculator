@@ -1,0 +1,23 @@
+
+.button-grid {
+  display: grid;
+  /* 4 columnas de igual tamaño */
+  grid-template-columns: repeat(4, 1fr);
+  gap: 12px;
+}
+
+/* El botón C (primero) ocupa 2 columnas */
+.button-grid .calc-btn:first-child {
+  grid-column: span 2;
+}
+
+/* El botón 0 ocupa 2 columnas */
+.button-grid .calc-btn:nth-last-child(3) {
+  grid-column: span 2;
+}
+
+
+
+
+
+
